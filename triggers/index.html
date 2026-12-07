@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Triggers · clipe Falamansa · MUVA House</title>
+<link rel="icon" href="../assets/brand/muva_symbol_red.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Jaap;src:url(../assets/fonts/Jaapokki-Regular.otf)}
+@font-face{font-family:LatoT;src:url(../assets/fonts/Lato-Regular.ttf)}@font-face{font-family:LatoT;font-weight:700;src:url(../assets/fonts/Lato-Bold.ttf)}
+@font-face{font-family:Code;src:url(../assets/fonts/SourceCodePro-Regular.ttf)}@font-face{font-family:Code;font-weight:700;src:url(../assets/fonts/SourceCodePro-Bold.ttf)}
+:root{--bg:#0A0A0A;--panel:#141414;--line:#2A2827;--txt:#F4F1EC;--mut:#8A8680;--red:#E8341C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:LatoT,system-ui,sans-serif}
+header{padding:22px 28px 10px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header img{height:26px;display:block;margin-bottom:14px}
+h1{font:400 clamp(26px,3.4vw,46px)/1.02 Jaap,sans-serif;text-transform:uppercase;margin:0}h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--mut);font:400 12px Code,monospace;letter-spacing:.18em;text-transform:uppercase;margin-top:8px}
+#busca{background:var(--panel);border:1px solid var(--line);color:var(--txt);font:400 15px Code,monospace;padding:12px 14px;width:min(360px,90vw);outline:none}
+#busca:focus{border-color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding:12px 28px;position:sticky;top:0;background:#0A0A0Aee;backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--line)}
+.lg{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:7px 12px;font:700 12px Code,monospace;letter-spacing:.12em;text-transform:uppercase}
+.lg i{width:12px;height:12px;background:var(--c)}.lg em{color:var(--mut);font-style:normal}
+.lg.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+main{padding:18px 28px 60px}
+.et{margin:26px 0 12px;display:flex;align-items:center;gap:14px;font:700 13px Code,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--c)}
+.et::after{content:'';flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,340px),1fr));gap:12px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:18px 20px 16px;cursor:pointer;opacity:0;transform:translateY(16px);animation:sobe .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 35ms)}
+@keyframes sobe{to{opacity:1;transform:none}}
+.card:hover{border-color:var(--c)}
+.ag{font:400 11px Code,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{font:700 22px/1.2 Code,monospace;color:var(--txt);margin:10px 0 8px;word-break:break-word}
+.tg b{color:var(--c)}
+.ds{font-size:15px;line-height:1.45;color:#D8D4CE;margin:0}
+.cp{display:flex;align-items:center;gap:8px;margin-top:14px;background:#050505;border:1px solid var(--line);padding:8px 10px}
+.cp code{flex:1;font:400 13px Code,monospace;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp button{all:unset;cursor:pointer;font:700 11px Code,monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--c);color:#0A0A0A;padding:6px 10px}
+.mais{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px;line-height:1.45;color:#CFCAC3}
+.mais p{margin:6px 0}.mais b{font:700 11px Code,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-right:6px}
+.card.aberto .mais{display:block}
+.vazio{color:var(--mut);padding:40px 0;font:400 14px Code,monospace}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font:700 13px Code,monospace;letter-spacing:.1em;padding:10px 16px;display:none;z-index:30}
+.zoom{position:fixed;right:16px;bottom:16px;z-index:15;background:var(--panel);border:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:8px;font:400 12px Code,monospace;color:var(--mut)}.zoom input{accent-color:var(--red);width:130px}
+#trava{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;z-index:50}
+#trava form{display:grid;gap:12px;width:min(360px,88vw)}#trava input{background:var(--panel);border:1px solid var(--line);color:var(--txt);font:400 18px Code,monospace;padding:14px}
+#trava button{all:unset;text-align:center;cursor:pointer;background:var(--red);color:#fff;font:700 13px Code,monospace;letter-spacing:.2em;padding:14px}#trava span{color:#FF4A2E;font:400 12px Code,monospace;min-height:1em}
+@media(max-width:600px){header,main,.legend{padding-left:14px;padding-right:14px}.zoom{display:none}}
+</style></head><body>
+<header><div><img src="../assets/brand/muva_logo_full_white.svg" alt="MUVA House">
+<h1>Triggers do clipe <em>Falamansa</em></h1>
+<div class="sub" id="sub">um comando curto guarda um briefing inteiro, já testado</div></div>
+<input id="busca" type="search" placeholder="buscar trigger, agente ou palavra"></header>
+<div class="legend" id="legend"></div>
+<main id="main"></main>
+<div class="zoom">− <input type="range" id="zoom" min="260" max="560" step="20" value="340"> +</div>
+<div class="toast" id="toast">copiado</div>
+<div id="trava"><form><b style="font:400 30px Jaap;text-transform:uppercase">Triggers · acesso restrito</b><input type="password" placeholder="senha" autocomplete="current-password"><button>Entrar →</button><span></span></form></div>
+<script src="dados.js"></script>
+<script>
+(function () {
+  var CORES = { Roteiro: '#B794F6', Storyboard: '#8A8680', Estilo: '#F6AD55', Imagem: '#E8341C', Photoshop: '#4FD1C5', 'Vídeo': '#63B3ED', Upscale: '#68D391', Montagem: '#F687B3', Cor: '#F6E05E', 'Gestão': '#E2E8F0' };
+  var ORDEM = Object.keys(CORES), filtro = {}, busca = '';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render(T) {
+    var cont = {}; T.forEach(function (t) { cont[t.etapa] = (cont[t.etapa] || 0) + 1; });
+    document.getElementById('sub').textContent = T.length + ' triggers · ' + Object.keys(cont).length + ' etapas · clique no card para ver regra e origem';
+    var lg = document.getElementById('legend'); lg.innerHTML = '';
+    var todos = document.createElement('button'); todos.className = 'lg'; todos.style.setProperty('--c', '#F4F1EC'); todos.innerHTML = 'Todos <em>' + T.length + '</em>';
+    todos.onclick = function () { filtro = {}; desenha(); }; lg.appendChild(todos);
+    ORDEM.forEach(function (e) {
+      if (!cont[e]) return;
+      var b = document.createElement('button'); b.className = 'lg'; b.style.setProperty('--c', CORES[e]); b.innerHTML = '<i></i>' + esc(e) + ' <em>' + cont[e] + '</em>';
+      b.onclick = function () { if (filtro[e]) delete filtro[e]; else filtro[e] = 1; desenha(); }; b.dataset.e = e; lg.appendChild(b);
+    });
+    function desenha() {
+      lg.querySelectorAll('.lg').forEach(function (b) { b.classList.toggle('on', !!filtro[b.dataset.e]); });
+      var m = document.getElementById('main'); m.innerHTML = ''; var n = 0, ativo = Object.keys(filtro).length;
+      ORDEM.forEach(function (e) {
+        if (ativo && !filtro[e]) return;
+        var lista = T.filter(function (t) { return t.etapa === e && (!busca || JSON.stringify(t).toLowerCase().indexOf(busca) >= 0); });
+        if (!lista.length) return;
+        var h = document.createElement('div'); h.className = 'et'; h.style.setProperty('--c', CORES[e]); h.textContent = e + ' · ' + lista.length; m.appendChild(h);
+        var g = document.createElement('div'); g.className = 'grid';
+        lista.forEach(function (t) {
+          var c = document.createElement('div'); c.className = 'card'; c.style.setProperty('--c', CORES[e]); c.style.setProperty('--i', n++);
+          var tg = esc(t.trigger).replace(/&gt;/g, '<b>&gt;</b>');
+          c.innerHTML = '<div class="ag">' + esc(t.agente || 'agente do projeto') + '</div><div class="tg">' + tg + '</div><p class="ds">' + esc(t.descricao) + '</p>' +
+            '<div class="cp"><code>' + esc(t.exemplo || t.trigger) + '</code><button>copiar</button></div>' +
+            '<div class="mais">' + (t.quando ? '<p><b>Quando</b>' + esc(t.quando) + '</p>' : '') + (t.regra ? '<p><b>Regra</b>' + esc(t.regra) + '</p>' : '') + (t.origem ? '<p><b>Origem</b>' + esc(t.origem) + '</p>' : '') + '</div>';
+          c.querySelector('button').onclick = function (ev) { ev.stopPropagation(); copiar(t.exemplo || t.trigger); };
+          c.onclick = function () { c.classList.toggle('aberto'); };
+          g.appendChild(c);
+        });
+        m.appendChild(g);
+      });
+      if (!n) m.innerHTML = '<div class="vazio">nenhum trigger encontrado</div>';
+    }
+    document.getElementById('busca').oninput = function () { busca = this.value.toLowerCase().trim(); desenha(); };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { filtro = {}; desenha(); } });
+    document.getElementById('zoom').oninput = function () { document.documentElement.style.setProperty('--cw', this.value + 'px'); };
+    desenha();
+  }
+  function copiar(txt) {
+    var ok = function () { var t = document.getElementById('toast'); t.textContent = 'copiado: ' + txt; t.style.display = 'block'; clearTimeout(copiar.t); copiar.t = setTimeout(function () { t.style.display = 'none'; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, ok);
+    else { var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); ok(); }
+  }
+  // local (sem cifra): dados.js define window.TRIGGERS; publicado: dados.enc com a mesma senha do deck
+  if (window.TRIGGERS) return render(window.TRIGGERS);
+  var enc = new TextEncoder(), dec = new TextDecoder();
+  async function abrir(senha) {
+    var b = new Uint8Array(await (await fetch('dados.enc', { cache: 'no-cache' })).arrayBuffer());
+    var base = await crypto.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveKey']);
+    var k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b.slice(0, 16), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var txt = dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, k, b.slice(28)));
+    return JSON.parse(txt);
+  }
+  var tr = document.getElementById('trava'), f = tr.querySelector('form'), inp = tr.querySelector('input'), er = tr.querySelector('span');
+  function tenta(s, sil) {
+    return abrir(s).then(function (T) { localStorage.setItem('cofre', s); tr.style.display = 'none'; render(T); }, function () { tr.style.display = 'flex'; if (!sil) er.textContent = 'senha incorreta'; });
+  }
+  f.onsubmit = function (e) { e.preventDefault(); er.textContent = 'abrindo…'; tenta(inp.value, false); };
+  var salva = localStorage.getItem('cofre') || sessionStorage.getItem('cofre');
+  if (salva) tenta(salva, true); else tr.style.display = 'flex';
+})();
+</script>
+</body></html>

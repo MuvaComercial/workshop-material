@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<base href="../" />
+<title>Apresentador</title>
+<link rel="stylesheet" href="_motor/deck.css" />
+<style>
+  html, body { overflow: hidden; background: #050505; }
+  body { display: grid; grid-template-columns: 62fr 38fr; grid-template-rows: auto 1fr; gap: 16px; padding: 16px; height: 100vh; font: 400 18px/1.5 'Lato', sans-serif; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; font: 400 14px 'Source Code Pro', monospace; letter-spacing: .2em; text-transform: uppercase; color: #8A8680; }
+  header .n { color: #F4F1EC; font-weight: 700; font-size: 22px; letter-spacing: .1em; }
+  header .r { margin-left: auto; font: 700 30px 'Source Code Pro', monospace; color: #F4F1EC; letter-spacing: .06em; }
+  header button { font: 700 13px 'Source Code Pro', monospace; letter-spacing: .14em; text-transform: uppercase; background: #141414; color: #F4F1EC; border: 1px solid #2A2827; padding: 10px 14px; cursor: pointer; }
+  header button.p { background: #E8341C; color: #0A0A0A; border-color: #E8341C; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .lab { font: 700 12px 'Source Code Pro', monospace; letter-spacing: .26em; text-transform: uppercase; color: #E8341C; }
+  .vw { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border: 1px solid #2A2827; background: #0A0A0A; }
+  .vw .in { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .vw .in .slide { opacity: 1; visibility: visible; transition: none; }
+  .vw .in .rv, .vw .in .s-capa h1 .ln > span { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #notasP { flex: 1; overflow: auto; background: #0D0D0D; border: 1px solid #2A2827; padding: 18px 20px; font-size: 24px; line-height: 1.5; color: #F4F1EC; }
+  #proxNome { font: 400 14px 'Source Code Pro', monospace; letter-spacing: .1em; color: #B8B4AE; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header>
+  <span class="n" id="num">-- / --</span><span id="tit"></span>
+  <button id="bA">← anterior</button><button class="p" id="bP">próxima →</button><button id="bR">cronômetro</button>
+  <span class="r" id="rel">0:00:00</span>
+</header>
+<div class="col"><span class="lab">Agora</span><div class="vw" id="vA"><div class="in"></div></div></div>
+<div class="col"><span class="lab">Próxima</span><div class="vw" id="vP"><div class="in"></div></div><span id="proxNome"></span><span class="lab">Notas</span><div id="notasP"></div></div>
+<script>
+(function () {
+  var o = window.opener;
+  function cmd(c) { if (o && !o.closed) o.postMessage({ cmd: c }, '*'); }
+  document.getElementById('bA').onclick = function () { cmd('ant'); };
+  document.getElementById('bP').onclick = function () { cmd('prox'); };
+  document.getElementById('bR').onclick = function () { cmd('relogio'); };
+  addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'ArrowDown'].indexOf(e.key) >= 0) { e.preventDefault(); cmd('prox'); }
+    if (['ArrowLeft', 'PageUp', 'ArrowUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); cmd('ant'); }
+    if (e.key === 't' || e.key === 'T') cmd('relogio');
+  });
+  function fit() { ['vA', 'vP'].forEach(function (id) { var v = document.getElementById(id); v.querySelector('.in').style.transform = 'scale(' + (v.clientWidth / 1920) + ')'; }); }
+  addEventListener('resize', fit);
+  addEventListener('message', function (ev) {
+    var d = ev.data || {}; if (!d.deck) return;
+    if (d.relogio) { document.getElementById('rel').textContent = d.relogio; return; }
+    document.getElementById('num').textContent = (d.n + 1) + ' / ' + d.total;
+    document.getElementById('tit').textContent = d.titulo;
+    document.querySelector('#vA .in').innerHTML = d.agora || '';
+    document.querySelector('#vP .in').innerHTML = d.prox || '<section class="slide atual s-fim"></section>';
+    document.getElementById('proxNome').textContent = d.proxNome || '';
+    document.getElementById('notasP').innerHTML = d.notas || '<i style="color:#5E5B57">sem notas</i>';
+    Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    fit();
+  });
+  cmd('pronto'); fit();
+})();
+</script>
+</body>
+</html>
